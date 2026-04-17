@@ -1,0 +1,17 @@
+{% extends 'posts/base.html' %}
+
+{% block content %}
+
+<h2>Delete Confirmation</h2>
+
+<p>Are you sure you want to delete <strong>{{ post.title }}</strong>?</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn-danger">Yes, Delete</button>
+</form>
+
+<br>
+<a href="{% url 'post_list' %}" class="btn-secondary">Cancel</a>
+
+{% endblock %}

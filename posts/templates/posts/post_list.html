@@ -1,12 +1,21 @@
-<h2>Blog post</h2>
+{% extends 'posts/base.html' %}
+
+{% block content %}
+
+<h2>Blog Posts</h2>
+
 <form method="get">
-    <input type="text" name="search" placeholder="search by title">
+    <input type="text" name="search" placeholder="Search..." value="{{ search_query }}">
     <button type="submit">Search</button>
 </form>
 
-<a href="{% url 'post_create' %}">Add New Post here</a>
+<br>
 
-<table border="1">
+<a href="{% url 'post_create' %}">Add New Post</a>
+
+<br><br>
+
+<table>
     <tr>
         <th>Title</th>
         <th>Author</th>
@@ -18,11 +27,17 @@
     <tr>
         <td>{{ post.title }}</td>
         <td>{{ post.author }}</td>
-        <td>{{ post.published_date }}</td>
+        <td>{{ post.published_date|date:"d M Y, h:i A" }}</td>
         <td>
             <a href="{% url 'post_update' post.id %}">Edit</a>
-            <a href="{% url 'post_delete' post.id %}">Delete</a>
+            <a href="{% url 'post_delete' post.id %}" class="btn-danger">Delete</a>
         </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="4">No posts found</td>
     </tr>
     {% endfor %}
 </table>
+
+{% endblock %}
