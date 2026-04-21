@@ -1,0 +1,16 @@
+{% extends 'posts/base.html' %}
+
+{% block content %}
+
+<h2>{{ post.title }}</h2>
+<p><strong>Author:</strong> {{ post.author }}</p>
+<p><strong>Date:</strong> {{ post.published_date }}</p>
+
+<hr>
+
+<p>{{ post.content }}</p>
+
+<br>
+<a href="{% url 'post_list' %}">Back</a>
+
+{% endblock %}

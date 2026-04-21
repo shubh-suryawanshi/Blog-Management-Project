@@ -8,6 +8,7 @@ class Post(models.Model):
     content = models.TextField()
     author = models.CharField(max_length=100)
     published_date = models.DateTimeField(auto_now_add=True)
+    is_featured = models.BooleanField(default=False) 
 
     def clean(self):
         if not self.title:
